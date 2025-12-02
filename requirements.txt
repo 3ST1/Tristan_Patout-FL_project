@@ -1,0 +1,13 @@
+# Note that if using a virtual environment it should be created with:
+#"python -m venv --system-site-packages .venv" thus sharing system packages and avoiding
+# reinstallation of packages already installed in global.
+# Recommendation: torch should be installed system-wide. 
+# torch==2.8.0
+flwr==1.23.0
+tqdm==4.67.1
+matplotlib==3.10.7
+seaborn==0.13.2
+pandas==2.3.3
+torch
+torchvision
+ipykernel

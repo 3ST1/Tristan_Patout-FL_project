@@ -1,0 +1,23 @@
+# FL params 
+federated_learning:
+  n_total_clients: 5 # total nb of clients
+  local_epochs: 1 # nb of local epochs per client before update 
+  num_rounds: 10 # nb of communication rounds (how many times clients send updates to server) 10
+
+# Attack settings
+attack:
+  type: "model_poisoning"  # "model_poisoning" or "label_flipping" or "my_attack"
+  n_malicious_range: [0, 1, 2, 3]  # test with 0 to 3 malicious clients [0, 1, 2, 3] 
+
+# Defense settings
+defense:
+  strategies: ["fedavg", "fedmedian", "fedtrimmedavg"] # test different defense strategies
+  trim_ratios: [0.2]  # test different trim ratios for fedtrimmedavg [0.1, 0.2, 0.3]
+
+# Test different data splits (iid, non-iid with different sizes, non-iid by class clients are expert some classes)
+data_distributions: ["iid", "non_iid_number", "non_iid_class"] # ["iid", "non_iid_number", "non_iid_class"] 
+
+# Experiment settings 
+experiment:
+  n_runs_per_config: 5  # reproduce each configuration 5 times
+  output_dir: "./results"
